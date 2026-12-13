@@ -15,6 +15,11 @@
     "url": "walkthroughs/chocolate-souffle/index.html"
   },
   {
+    "name": "dutch-oven-beef-stew",
+    "type": "directory",
+    "url": "walkthroughs/dutch-oven-beef-stew/index.html"
+  },
+  {
     "name": "pasta-carbonara",
     "type": "directory",
     "url": "walkthroughs/pasta-carbonara/index.html"

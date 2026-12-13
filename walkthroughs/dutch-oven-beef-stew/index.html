@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dutch Oven Beef Stew</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1b1b1b;
+            color: #e8e4dd;
+            line-height: 1.7;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #2b2b2b 0%, #402213 100%);
+            color: #fff;
+            padding: 70px 20px;
+            text-align: center;
+            border-bottom: 5px solid #ff6b35;
+        }
+
+        .banner h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+
+        .banner .subtitle {
+            font-size: 1.15em;
+            color: #ffb08a;
+        }
+
+        .content {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: #1b1b1b;
+            padding: 13px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            background: #ffb08a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 107, 53, 0.15);
+            color: #ffb08a;
+        }
+
+        .recipe-section {
+            background: #262626;
+            border-radius: 15px;
+            padding: 32px;
+            margin-bottom: 30px;
+            border: 2px solid #3a3a3a;
+        }
+
+        .recipe-section h2 {
+            color: #ff6b35;
+            font-size: 1.8em;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #3a3a3a;
+            padding-bottom: 10px;
+        }
+
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+        }
+
+        .meta-card {
+            background: #1b1b1b;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            text-align: center;
+        }
+
+        .meta-card .label {
+            color: #999;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-card .value {
+            color: #ffb08a;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .variant-picker {
+            background: #1b1b1b;
+            border: 2px solid #ff6b35;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .variant-picker label.select-label {
+            display: block;
+            font-weight: bold;
+            color: #ffb08a;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        select#variant-select {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05em;
+            background: #262626;
+            color: #fff;
+            border: 2px solid #4a4a4a;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        select#variant-select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .variant-description {
+            margin-top: 16px;
+            padding: 16px;
+            background: #2f2013;
+            border-left: 4px solid #ffb08a;
+            border-radius: 6px;
+            color: #d8d2c8;
+        }
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #1b1b1b;
+            border-left: 4px solid #ff6b35;
+            border-radius: 6px;
+        }
+
+        .ingredients-list li.variant-item {
+            border-left-color: #ffb08a;
+        }
+
+        .ingredients-list li[hidden] {
+            display: none;
+        }
+
+        .section-divider {
+            margin: 18px 0 10px;
+            color: #999;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .steps {
+            counter-reset: step;
+        }
+
+        .step {
+            background: #1b1b1b;
+            padding: 26px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 90px;
+            border: 2px solid #3a3a3a;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ff6b35;
+            color: #1b1b1b;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            color: #ffb08a;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .step p {
+            color: #ccc;
+        }
+
+        [data-variant-block] {
+            display: none;
+        }
+
+        [data-variant-block].active {
+            display: block;
+        }
+
+        .callout {
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .callout.active {
+            display: block;
+        }
+
+        .callout.warning {
+            background: #3a2410;
+            border-left: 4px solid #ffb08a;
+            color: #f0c9a8;
+        }
+
+        .pro-tips {
+            background: #2f2013;
+            border: 2px dashed #ff6b35;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .pro-tips ul {
+            padding-left: 20px;
+        }
+
+        .pro-tips li {
+            margin-bottom: 10px;
+            color: #d8d2c8;
+        }
+
+        /* Modal */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: #262626;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: 16px;
+            padding: 36px;
+            border: 2px solid #ff6b35;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal h2 {
+            color: #ff6b35;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .shopping-list {
+            list-style: none;
+        }
+
+        .shopping-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .shopping-item[hidden] {
+            display: none;
+        }
+
+        .shopping-item.checked-hidden {
+            display: none;
+        }
+
+        .shopping-item input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff6b35;
+        }
+
+        .shopping-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .shopping-item.checked label {
+            text-decoration: line-through;
+            color: #777;
+        }
+
+        .modal-controls {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #ff6b35;
+            font-size: 1.8em;
+            cursor: pointer;
+        }
+
+        .toggle-hide {
+            background: #1b1b1b;
+            border: 1px solid #ff6b35;
+            color: #ffb08a;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            .banner h1 { font-size: 2em; }
+            .step { padding-left: 74px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>Dutch Oven Beef Stew</h1>
+        <p class="subtitle">Beef, potatoes, carrots, onions, and mushrooms. Oven-braised, ready by 6pm.</p>
+    </div>
+
+    <div class="content">
+        <div class="nav-actions">
+            <a href="../../" class="btn btn-outline">&larr; Back to Recipes</a>
+            <button class="btn" onclick="openModal()">Shopping List</button>
+        </div>
+
+        <div class="recipe-section">
+            <h2>Information</h2>
+            <div class="metadata">
+                <div class="meta-card"><div class="label">Prep</div><div class="value">30 min</div></div>
+                <div class="meta-card"><div class="label">Cook Time</div><div class="value">2 hr 45 min</div></div>
+                <div class="meta-card"><div class="label">Difficulty</div><div class="value">Easy</div></div>
+                <div class="meta-card"><div class="label">Servings</div><div class="value">6</div></div>
+            </div>
+        </div>
+
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ingredients-list">
+                <li>2.5-3 lb beef chuck roast, cut into 1.5-inch cubes</li>
+                <li>2 medium yellow onions, chopped</li>
+                <li>8 oz cremini mushrooms, halved (quartered if large)</li>
+                <li>1.5 lb Yukon Gold potatoes, cut into 1.5-inch chunks</li>
+                <li>4 large carrots, peeled and cut into thick 1-inch pieces</li>
+                <li>3 cloves garlic, minced</li>
+                <li>2 tbsp tomato paste</li>
+                <li>2 cups beef broth</li>
+                <li>1 tbsp Worcestershire sauce</li>
+                <li>1 tsp dried thyme (or 4 sprigs fresh)</li>
+                <li>2 bay leaves</li>
+                <li>1/2 cup dry red wine (optional, or use extra broth)</li>
+                <li>3 tbsp all-purpose flour, for dredging the beef</li>
+                <li>2-3 tbsp neutral oil, for searing</li>
+                <li>Kosher salt and black pepper</li>
+            </ul>
+        </div>
+
+        <div class="recipe-section">
+            <h2>Method</h2>
+            <p style="color:#aaa; margin-bottom: 18px;">Times assume dinner at 6pm. Working backward: the oven goes in at 3:00pm, the vegetables go in at 4:30pm.</p>
+            <div class="steps">
+                <div class="step">
+                    <h3>Prep (2:30pm)</h3>
+                    <p>Heat the oven to 325F with a rack in the lower third. Pat the beef dry, season generously with salt and pepper, and toss with the flour. Chop the onions, halve the mushrooms, and mince the garlic. Leave the potatoes and carrots for later.</p>
+                </div>
+                <div class="step">
+                    <h3>Sear the Beef</h3>
+                    <p>Heat the oil in a Dutch oven over medium-high. Sear the beef in 2-3 batches, 2-3 minutes per side, until deeply browned. Do not crowd the pot. Move each batch to a plate.</p>
+                </div>
+                <div class="step">
+                    <h3>Brown the Vegetables</h3>
+                    <p>Lower the heat to medium. Add the onions and mushrooms with a pinch of salt and cook 6-8 minutes until browned. Add the garlic and tomato paste and stir 1 minute.</p>
+                </div>
+                <div class="step">
+                    <h3>Deglaze</h3>
+                    <p>Pour in the wine (or 1/2 cup of the broth) and scrape up the browned bits from the bottom of the pot. Simmer 1-2 minutes.</p>
+                </div>
+                <div class="step">
+                    <h3>Braise (3:00pm)</h3>
+                    <p>Return the beef and any juices to the pot. Add the broth, Worcestershire, thyme, and bay leaves. Bring to a simmer, cover, and put in the oven for 1 hour 30 minutes.</p>
+                </div>
+                <div class="step">
+                    <h3>Add Potatoes and Carrots (4:30pm)</h3>
+                    <p>Stir in the potatoes and carrots, pushing them down into the liquid. Cover and return to the oven for 1 hour 15 minutes.</p>
+                </div>
+                <div class="step">
+                    <h3>Check and Thicken (5:45pm)</h3>
+                    <p>The beef should be fork-tender and the potatoes soft. Remove the bay leaves. If the broth is thin, simmer uncovered on the stovetop 10 minutes, or stir in a slurry of 1 tbsp cornstarch and 2 tbsp cold water and simmer 2 minutes. Taste and adjust salt and pepper.</p>
+                </div>
+                <div class="step">
+                    <h3>Serve (6:00pm)</h3>
+                    <p>Rest 5 minutes off the heat, then ladle into bowls. Good with crusty bread.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pro-tips">
+            <h3 style="color:#ff6b35; margin-bottom: 14px;">Tips</h3>
+            <ul>
+                <li>Use chuck roast. Lean cuts like sirloin or round dry out instead of turning tender.</li>
+                <li>Adding the potatoes and carrots after the first 1.5 hours keeps them intact instead of mushy.</li>
+                <li>Keep the mushrooms in large pieces if anyone at the table avoids them. They are easy to pick out.</li>
+                <li>It holds well: after 5:45pm, keep it covered on the lowest stovetop heat or in a 200F oven.</li>
+                <li>Leftovers are better the next day. Refrigerate up to 4 days or freeze up to 3 months.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Shopping List Modal -->
+    <div id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Shopping List</h2>
+            <div class="modal-controls">
+                <button class="toggle-hide" onclick="toggleHideChecked()" id="hide-btn">Hide Items I Have</button>
+            </div>
+            <ul class="shopping-list" id="shopping-list">
+                <li class="shopping-item"><input type="checkbox" id="item-beef"><label for="item-beef">Beef chuck roast (2.5-3 lb)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-onions"><label for="item-onions">Yellow onions (2 medium)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-mushrooms"><label for="item-mushrooms">Cremini mushrooms (8 oz)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-potatoes"><label for="item-potatoes">Yukon Gold potatoes (1.5 lb)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-carrots"><label for="item-carrots">Carrots (4 large)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-garlic"><label for="item-garlic">Garlic (1 head)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-tomatopaste"><label for="item-tomatopaste">Tomato paste (small can or tube)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-broth"><label for="item-broth">Beef broth (2 cups)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-worcestershire"><label for="item-worcestershire">Worcestershire sauce</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-thyme"><label for="item-thyme">Dried thyme (or fresh sprigs)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-bayleaf"><label for="item-bayleaf">Bay leaves</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-wine"><label for="item-wine">Dry red wine (optional)</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-flour"><label for="item-flour">All-purpose flour</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-oil"><label for="item-oil">Neutral oil</label></li>
+                <li class="shopping-item"><input type="checkbox" id="item-salt"><label for="item-salt">Kosher salt and black pepper</label></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'dutch_oven_beef_stew_shopping_list';
+        const HIDE_KEY = 'dutch_oven_beef_stew_hide_checked';
+        let hideChecked = localStorage.getItem(HIDE_KEY) === 'true';
+
+        function openModal() {
+            document.getElementById('modal-overlay').style.display = 'flex';
+            updateListDisplay();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        function toggleHideChecked() {
+            hideChecked = !hideChecked;
+            localStorage.setItem(HIDE_KEY, hideChecked);
+            updateListDisplay();
+        }
+
+        function updateListDisplay() {
+            document.getElementById('hide-btn').innerText = hideChecked ? 'Show All Items' : 'Hide Items I Have';
+            document.querySelectorAll('.shopping-item').forEach(item => {
+                const checkbox = item.querySelector('input');
+                if (checkbox.checked) {
+                    item.classList.add('checked');
+                    item.classList.toggle('checked-hidden', hideChecked);
+                } else {
+                    item.classList.remove('checked', 'checked-hidden');
+                }
+            });
+        }
+
+        function loadState() {
+            const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            Object.keys(state).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = state[id];
+            });
+        }
+
+        function saveState() {
+            const state = {};
+            document.querySelectorAll('.shopping-list input').forEach(input => {
+                state[input.id] = input.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateListDisplay();
+        }
+
+        document.querySelectorAll('.shopping-list input').forEach(input => {
+            input.addEventListener('change', saveState);
+        });
+
+        loadState();
+        updateListDisplay();
+    </script>
+</body>
+</html>
